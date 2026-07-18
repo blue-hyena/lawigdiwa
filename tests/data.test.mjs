@@ -12,7 +12,8 @@ import {
 import {
   getApprovedFacebookPosts,
   getPendingFacebookPosts,
-  approvePost
+  approvePost,
+  shouldShowAdmin
 } from '../src/app.js';
 
 test('homepage data collections are populated', () => {
@@ -50,9 +51,15 @@ test('index shell exposes required public sections', () => {
     'programs',
     'gallery',
     'about',
-    'contact',
-    'admin'
+    'contact'
   ].forEach((id) => assert.match(html, new RegExp(`id="${id}"`)));
+});
+
+test('admin panel is hidden from the public shell', () => {
+  const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
+
+  assert.match(html, /id="admin"[^>]*hidden/);
+  assert.doesNotMatch(html, /href="#admin"/);
 });
 
 test('approval helpers separate public and pending posts', () => {
@@ -67,4 +74,10 @@ test('approvePost returns an approved copy without mutating source data', () => 
   assert.equal(approved.status, 'approved');
   assert.equal(approved.category, 'stories');
   assert.equal(getPendingFacebookPosts()[0].status, 'pending');
+});
+
+test('admin mode requires an explicit admin flag', () => {
+  assert.equal(shouldShowAdmin('', null), false);
+  assert.equal(shouldShowAdmin('?admin=1', null), true);
+  assert.equal(shouldShowAdmin('', 'true'), true);
 });

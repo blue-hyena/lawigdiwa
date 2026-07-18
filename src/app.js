@@ -37,6 +37,11 @@ export function approvePost(id, category) {
   };
 }
 
+export function shouldShowAdmin(search = '', storedAdminValue = null) {
+  const params = new URLSearchParams(search);
+  return params.get('admin') === '1' || storedAdminValue === 'true';
+}
+
 function byArtist(id) {
   return artists.find((artist) => artist.id === id);
 }
@@ -212,6 +217,37 @@ function renderAdminQueue() {
     : '<p class="empty-state">No pending synced posts.</p>';
 }
 
+function getStoredAdminValue() {
+  try {
+    return window.sessionStorage.getItem('lawig-diwa-admin');
+  } catch {
+    return null;
+  }
+}
+
+function setupAdminAccess() {
+  const adminSection = document.querySelector('#admin');
+  const adminEnabled = shouldShowAdmin(window.location.search, getStoredAdminValue());
+
+  if (!adminSection) return false;
+
+  if (!adminEnabled) {
+    adminSection.hidden = true;
+    adminSection.setAttribute('aria-hidden', 'true');
+    return false;
+  }
+
+  try {
+    window.sessionStorage.setItem('lawig-diwa-admin', 'true');
+  } catch {
+    // Session storage is optional; the URL flag still unlocks this prototype.
+  }
+
+  adminSection.hidden = false;
+  adminSection.setAttribute('aria-hidden', 'false');
+  return true;
+}
+
 function openArtworkLightbox(artworkId) {
   const artwork = artworks.find((item) => item.id === artworkId);
   const lightbox = document.querySelector('#lightbox');
@@ -311,6 +347,7 @@ function setupEvents() {
 }
 
 function renderApp() {
+  const adminEnabled = setupAdminAccess();
   setupFilters();
   renderFacebookFeed();
   renderEditions();
@@ -318,7 +355,9 @@ function renderApp() {
   renderStories();
   renderPrograms();
   renderGallery();
-  renderAdminQueue();
+  if (adminEnabled) {
+    renderAdminQueue();
+  }
   setupEvents();
 }
 
