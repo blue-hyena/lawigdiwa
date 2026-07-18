@@ -9,6 +9,11 @@ import {
   programs,
   stories
 } from '../src/data.js';
+import {
+  getApprovedFacebookPosts,
+  getPendingFacebookPosts,
+  approvePost
+} from '../src/app.js';
 
 test('homepage data collections are populated', () => {
   assert.ok(facebookPosts.length >= 4);
@@ -48,4 +53,18 @@ test('index shell exposes required public sections', () => {
     'contact',
     'admin'
   ].forEach((id) => assert.match(html, new RegExp(`id="${id}"`)));
+});
+
+test('approval helpers separate public and pending posts', () => {
+  assert.equal(getApprovedFacebookPosts().every((post) => post.status === 'approved'), true);
+  assert.equal(getPendingFacebookPosts().every((post) => post.status === 'pending'), true);
+});
+
+test('approvePost returns an approved copy without mutating source data', () => {
+  const pending = getPendingFacebookPosts()[0];
+  const approved = approvePost(pending.id, 'stories');
+
+  assert.equal(approved.status, 'approved');
+  assert.equal(approved.category, 'stories');
+  assert.equal(getPendingFacebookPosts()[0].status, 'pending');
 });
