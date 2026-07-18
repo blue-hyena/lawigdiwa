@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import {
   artists,
   artworks,
@@ -30,4 +31,21 @@ test('only approved facebook posts are public by default', () => {
 test('artwork cards keep ecommerce out of v1', () => {
   assert.equal(artworks.every((artwork) => !('price' in artwork)), true);
   assert.equal(artworks.every((artwork) => artwork.inquiryTarget === 'contact'), true);
+});
+
+test('index shell exposes required public sections', () => {
+  const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
+
+  [
+    'hero',
+    'facebook',
+    'mindanao-art',
+    'artists',
+    'stories',
+    'programs',
+    'gallery',
+    'about',
+    'contact',
+    'admin'
+  ].forEach((id) => assert.match(html, new RegExp(`id="${id}"`)));
 });

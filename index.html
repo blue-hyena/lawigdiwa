@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta
+      name="description"
+      content="Lawig Diwa is an active public home for Mindanao Art, artists, programs, stories, and current field activity."
+    >
+    <title>Lawig Diwa | Mindanao Art in Motion</title>
+    <link rel="stylesheet" href="src/styles.css">
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="#hero" aria-label="Lawig Diwa home">
+        <span class="brand-mark">LD</span>
+        <span>
+          <strong>Lawig Diwa</strong>
+          <small>Mindanao art in motion</small>
+        </span>
+      </a>
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a href="#facebook">Happening Now</a>
+        <a href="#mindanao-art">Mindanao Art</a>
+        <a href="#artists">Artists</a>
+        <a href="#stories">Stories</a>
+        <a href="#programs">Programs</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </header>
+
+    <main>
+      <section id="hero" class="hero section-band">
+        <div class="hero-copy">
+          <p class="eyebrow">Lawig Diwa presents</p>
+          <h1>Mindanao Art opens the floor.</h1>
+          <p class="hero-lede">
+            A living public gallery for artists, fairs, workshops, and field activity across Mindanao.
+          </p>
+          <div class="hero-actions">
+            <a class="button primary" href="#facebook">See what is happening</a>
+            <a class="button secondary" href="#mindanao-art">Enter Mindanao Art</a>
+          </div>
+        </div>
+        <figure class="hero-art">
+          <img src="src/assets/hero-lawig-diwa.svg" alt="Colorful public art fair scene with installation forms and visitors">
+        </figure>
+      </section>
+
+      <section id="facebook" class="section-band">
+        <div class="section-heading">
+          <p class="eyebrow">Recent from Facebook</p>
+          <h2>Happening now</h2>
+          <p>Approved activity from Lawig Diwa's active social channel, kept here as a public record.</p>
+        </div>
+        <div class="filter-row" data-filter-group="facebook"></div>
+        <div id="facebook-feed" class="card-grid"></div>
+      </section>
+
+      <section id="mindanao-art" class="section-band feature-band">
+        <div class="section-heading">
+          <p class="eyebrow">Flagship platform</p>
+          <h2>Mindanao Art Fair</h2>
+          <p>Yearly editions, public recaps, galleries, artists, partners, and the moments that filled the floor.</p>
+        </div>
+        <div id="edition-grid" class="edition-grid"></div>
+      </section>
+
+      <section id="artists" class="section-band">
+        <div class="section-heading">
+          <p class="eyebrow">Directory</p>
+          <h2>Artists</h2>
+          <p>Browse lightweight artist profiles connected to Lawig Diwa, programs, stories, and selected works.</p>
+        </div>
+        <div class="filter-row" data-filter-group="artists"></div>
+        <div id="artist-grid" class="artist-grid"></div>
+      </section>
+
+      <section id="stories" class="section-band">
+        <div class="section-heading">
+          <p class="eyebrow">Curated record</p>
+          <h2>Stories</h2>
+          <p>Selected posts and field notes shaped into readable features, recaps, and program updates.</p>
+        </div>
+        <div id="story-grid" class="card-grid"></div>
+      </section>
+
+      <section id="programs" class="section-band feature-band">
+        <div class="section-heading">
+          <p class="eyebrow">Beyond the fair</p>
+          <h2>Programs</h2>
+          <p>Mentoring, production access, community workshops, and work that supports artists between events.</p>
+        </div>
+        <div id="program-grid" class="program-grid"></div>
+      </section>
+
+      <section id="gallery" class="section-band">
+        <div class="section-heading">
+          <p class="eyebrow">Artwork cards</p>
+          <h2>Gallery</h2>
+          <p>Selected works and documentation cards for discovery and inquiry, without ecommerce in v1.</p>
+        </div>
+        <div class="filter-row" data-filter-group="gallery"></div>
+        <div id="artwork-grid" class="artwork-grid"></div>
+      </section>
+
+      <section id="about" class="section-band about-band">
+        <div class="section-heading">
+          <p class="eyebrow">About Lawig Diwa</p>
+          <h2>An active home for Mindanao artists.</h2>
+        </div>
+        <div class="about-layout">
+          <p>
+            Lawig Diwa builds public space for artists through Mindanao Art, mentoring programs,
+            production support, cultural documentation, and community-facing exhibitions.
+          </p>
+          <dl class="impact-list">
+            <div><dt>2007</dt><dd>Incorporated for arts and culture work in Mindanao.</dd></div>
+            <div><dt>2019</dt><dd>Launched the first Mindanao Art Fair.</dd></div>
+            <div><dt>500+</dt><dd>Artists publicly reported as mentored through Lunang and Daro.</dd></div>
+            <div><dt>2026</dt><dd>Mindanao Art recognized with a Gold Stevie with partners.</dd></div>
+          </dl>
+        </div>
+      </section>
+
+      <section id="contact" class="section-band contact-band">
+        <div>
+          <p class="eyebrow">Contact</p>
+          <h2>Follow, inquire, partner, or join the floor.</h2>
+        </div>
+        <div class="contact-actions">
+          <a class="button primary" href="https://facebook.com/" target="_blank" rel="noreferrer">Open Facebook</a>
+          <a class="button secondary" href="mailto:hello@lawigdiwa.example">Email Lawig Diwa</a>
+        </div>
+      </section>
+
+      <section id="admin" class="section-band admin-band">
+        <div class="section-heading">
+          <p class="eyebrow">Admin prototype</p>
+          <h2>Facebook approval queue</h2>
+          <p>Pending synced posts appear here first. Staff can approve, hide, categorize, and later connect posts to archive pages.</p>
+        </div>
+        <div id="admin-queue" class="admin-queue"></div>
+      </section>
+    </main>
+
+    <div id="lightbox" class="lightbox" hidden></div>
+
+    <script type="module" src="src/app.js"></script>
+  </body>
+</html>
