@@ -65,7 +65,9 @@ test('admin panel is hidden from the public shell', () => {
 test('hero keeps a bold landing scale while preserving CTA visibility', () => {
   const css = readFileSync(new URL('../src/styles.css', import.meta.url), 'utf8');
 
-  assert.match(css, /font-size: clamp\(4\.6rem, 11vw, 9rem\)/);
+  assert.match(css, /grid-template-columns: minmax\(0, 1fr\) minmax\(520px, 1\.1fr\)/);
+  assert.match(css, /font-size: clamp\(4\.8rem, 8\.6vw, 8\.4rem\)/);
+  assert.match(css, /min-height: clamp\(500px, 68vh, 720px\)/);
   assert.match(css, /min-height: 64px/);
   assert.match(css, /padding-top: clamp\(18px, 3vw, 34px\)/);
 });
