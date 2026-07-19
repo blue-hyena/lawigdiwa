@@ -109,10 +109,10 @@ a {
 .hero {
   position: relative;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(520px, 1.1fr);
+  grid-template-columns: minmax(0, 0.95fr) minmax(580px, 1.25fr);
   gap: clamp(30px, 3.4vw, 58px);
-  align-items: start;
-  min-height: auto;
+  align-items: center;
+  min-height: calc(100vh - 110px);
   overflow: hidden;
   background:
     linear-gradient(90deg, var(--paper) 0 58%, transparent 58%),
@@ -230,7 +230,7 @@ h3 {
 
 .hero-art img {
   width: 100%;
-  min-height: clamp(500px, 68vh, 720px);
+  min-height: clamp(560px, calc(100vh - 170px), 820px);
   object-fit: cover;
 }
 
